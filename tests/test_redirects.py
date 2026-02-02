@@ -39,16 +39,13 @@ class TestRedirects:
             landing_page.click_on_yandex_logo()
         
         with allure.step("Переключиться на новую вкладку"):
-            handles = driver.window_handles
-            assert len(handles) == 2, "Новая вкладка не открылась"
-            driver.switch_to.window(handles[1])
+            handles = landing_page.switch_to_new_tab()
         
         with allure.step("Проверить, что открыт Дзен"):
             redirect_page.find_element_search_button()
-            current_url = driver.current_url
+            current_url = landing_page.get_current_url()
             assert TestData.EXPECTED_DZEN_URL_CONTAINS in current_url, \
                 f"Ожидался переход на {TestData.EXPECTED_DZEN_URL_CONTAINS}, получен URL: {current_url}"
         
         with allure.step("Закрыть вкладку Дзена и вернуться обратно"):
-            driver.close()
-            driver.switch_to.window(handles[0])
+            landing_page.close_and_return_to_main_tab(handles[0])

@@ -1,7 +1,7 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 import allure
-
+import time
 
 class BasePage:
     BASE_URL = 'https://qa-scooter.praktikum-services.ru/'
@@ -39,7 +39,7 @@ class BasePage:
         locator_str = locator_str.format(num)
         return (method, locator_str)
     
-    @allure.step("Получить текущий URL")
+    @allure.step("Получить текущий URL страницы")
     def get_current_url(self):
         return self.driver.current_url
     
@@ -48,3 +48,17 @@ class BasePage:
         element = self.find_element_with_wait(locator)
         element.clear()
         element.send_keys(text)
+
+    @allure.step("Переключиться на новую вкладку")#
+    def switch_to_new_tab(self):
+        handles = self.driver.window_handles
+        assert len(handles) > 1, "Новая вкладка не открылась"
+        self.driver.switch_to.window(handles[1])
+        return handles
+
+    @allure.step("Закрыть текущую вкладку и вернуться к предыдущей")
+    def close_and_return_to_main_tab(self, main_handle):
+        self.driver.close()
+        self.driver.switch_to.window(main_handle)
+
+    

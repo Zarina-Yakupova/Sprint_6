@@ -2,7 +2,8 @@ from pages.base_page import BasePage
 from locators.locators_order_page import OrderPageLocators
 import allure
 from selenium.webdriver.common.keys import Keys
-import time
+from selenium.webdriver.support import expected_conditions as EC
+
 
 
 class OrderPage(BasePage):
@@ -32,7 +33,7 @@ class OrderPage(BasePage):
     @allure.step('Заполнить поле "Телефон" значением {phone}')
     def fill_phone_field(self, phone):
         self.scroll_to_element(OrderPageLocators.PHONE_INPUT)
-        time.sleep(1)
+        self.wait.until(EC.element_to_be_clickable(OrderPageLocators.PHONE_INPUT))
         self.send_keys_to_element(OrderPageLocators.PHONE_INPUT, phone)
     
     @allure.step('Нажать кнопку "Далее"')

@@ -28,7 +28,6 @@ class TestRedirects:
     @allure.title("Переход на Дзен через логотип Яндекса")
     @allure.severity(allure.severity_level.NORMAL)
     def test_yandex_logo_redirect_to_dzen(self, driver):
-        
         landing_page = LandingPage(driver)
         redirect_page = RedirectPage(driver)
         
@@ -38,14 +37,14 @@ class TestRedirects:
         with allure.step("Кликнуть на логотип Яндекса"):
             landing_page.click_on_yandex_logo()
         
-        with allure.step("Переключиться на новую вкладку"):
+        with allure.step("Проверить открытие новой вкладки"):
             handles = landing_page.switch_to_new_tab()
-        
+            
         with allure.step("Проверить, что открыт Дзен"):
+            landing_page.switch_to_window(handles[1])
             redirect_page.find_element_search_button()
             current_url = landing_page.get_current_url()
             assert TestData.EXPECTED_DZEN_URL_CONTAINS in current_url, \
                 f"Ожидался переход на {TestData.EXPECTED_DZEN_URL_CONTAINS}, получен URL: {current_url}"
-        
-        with allure.step("Закрыть вкладку Дзена и вернуться обратно"):
-            landing_page.close_and_return_to_main_tab(handles[0])
+            
+            landing_page.switch_to_window(handles[0])

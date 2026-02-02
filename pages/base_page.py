@@ -49,7 +49,7 @@ class BasePage:
         element.clear()
         element.send_keys(text)
 
-    @allure.step("Переключиться на новую вкладку")#
+    @allure.step("Переключиться на новую вкладку")
     def switch_to_new_tab(self):
         handles = self.driver.window_handles
         assert len(handles) > 1, "Новая вкладка не открылась"
@@ -61,4 +61,16 @@ class BasePage:
         self.driver.close()
         self.driver.switch_to.window(main_handle)
 
+    @allure.step("Переключиться на указанную вкладку")
+    def switch_to_window(self, window_handle):
+        self.driver.switch_to.window(window_handle)
+        
+    @allure.step("Получить все открытые вкладки")
+    def get_window_handles(self):
+        return self.driver.window_handles
     
+    @allure.step("Проверить открытие новой вкладки")
+    def check_new_tab_opened(self):
+        handles = self.get_window_handles()
+        assert len(handles) > 1, "Новая вкладка не открылась"
+        return handles

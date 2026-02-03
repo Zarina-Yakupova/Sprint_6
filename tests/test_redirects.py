@@ -41,10 +41,8 @@ class TestRedirects:
             handles = landing_page.switch_to_new_tab()
             
         with allure.step("Проверить, что открыт Дзен"):
-            landing_page.switch_to_window(handles[1])
             redirect_page.find_element_search_button()
             current_url = landing_page.get_current_url()
             assert TestData.EXPECTED_DZEN_URL_CONTAINS in current_url, \
                 f"Ожидался переход на {TestData.EXPECTED_DZEN_URL_CONTAINS}, получен URL: {current_url}"
             
-            landing_page.switch_to_window(handles[0])

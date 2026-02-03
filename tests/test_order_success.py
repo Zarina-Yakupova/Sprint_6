@@ -3,6 +3,7 @@ from pages.order_page import OrderPage
 from test_data import TestData
 import allure
 import pytest
+from locators.locators_order_page import OrderPageLocators
 
 
 @allure.epic("Тесты Яндекс.Самокат")
@@ -33,10 +34,16 @@ class TestOrderSuccess:
             order_page.select_metro_station(user_data['metro'])
             order_page.fill_phone_field(user_data['phone'])
             order_page.click_next_button()
-        
+
         with allure.step("Заполнить вторую страницу заказа"):
             order_page.select_date(user_data['date'])
             order_page.select_rental_period(user_data['period'])
             order_page.select_color(user_data['color'])
             order_page.click_order_button()
             order_page.confirm_order()
+
+        with allure.step("Проверить успешное оформление заказа"):
+            success_modal = order_page.find_element_with_wait(
+                OrderPageLocators.SUCCESS_MODAL
+            )
+            assert success_modal.is_displayed()
